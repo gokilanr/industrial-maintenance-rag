@@ -1010,14 +1010,4 @@ The current implementation demonstrates:
 
 ````
 
-### One correction I intentionally made
 
-I **removed “Managed Reranking” as a current feature** from the main feature list. Your Lambda configuration currently has:
-
-```python
-RERANKING_MODEL_TYPE = "NONE"
-````
-
-So claiming that the deployed application currently uses managed reranking would be inaccurate.
-
-I also made **Automated Reasoning a prominent part of the architecture**, because that is one of the strongest differentiators of this project, while keeping the wording technically honest: AR is a **validation signal**, not a claim that every answer is automatically proven correct.
