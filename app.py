@@ -1100,11 +1100,10 @@ if ask_clicked:
                 )
 
 
-            except requests.exceptions.ConnectionError:
+            except requests.exceptions.ConnectionError as e:
 
                 st.error(
-                    "Could not connect to the AWS API. "
-                    "Please check the API Gateway endpoint."
+                    f"Could not connect to the AWS API: {str(e)}"
                 )
 
 
@@ -1113,6 +1112,7 @@ if ask_clicked:
                 st.error(
                     f"Request failed: {str(e)}"
                 )
+
 
 
             except ValueError:
