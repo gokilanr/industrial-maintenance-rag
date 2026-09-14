@@ -790,7 +790,115 @@ Grounded Answer
 
 ---
 
-# 17. Observability
+#
+---
+
+
+# 17. LLMOps and CloudWatch Observability
+
+Observability is implemented at multiple levels of the application.
+
+The architecture uses Amazon CloudWatch for application monitoring and
+Amazon Bedrock model-invocation monitoring for model-level visibility.
+
+```text
+                         ┌───────────────────────────────┐
+                         │       USER REQUEST            │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │        API GATEWAY             │
+                         │                               │
+                         │   Request / Access Metrics    │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │           LAMBDA               │
+                         │                               │
+                         │  • Invocations                │
+                         │  • Duration                   │
+                         │  • Errors                     │
+                         │  • Request ID                 │
+                         │  • Backend latency             │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │    AGENTIC RETRIEVAL          │
+                         │                               │
+                         │  • Retrieved chunks            │
+                         │  • Retrieval trace             │
+                         │  • Retrieval latency           │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │       KNOWLEDGE BASE           │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │        AMAZON NOVA LITE        │
+                         │                               │
+                         │  Model Invocation Metrics       │
+                         │                               │
+                         │  • Input tokens                │
+                         │  • Output tokens               │
+                         │  • Total tokens                │
+                         │  • TTFT                        │
+                         │  • Invocation latency          │
+                         │  • Invocation count            │
+                         │  • Errors                       │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │       GUARDRAILS               │
+                         │                               │
+                         │  Safety / Prompt Protection    │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │    AUTOMATED REASONING         │
+                         │                               │
+                         │  • Policy status               │
+                         │  • Findings                    │
+                         │  • Confidence                  │
+                         │  • Validation signals          │
+                         └───────────────┬───────────────┘
+                                         │
+                                         ▼
+                         ┌───────────────────────────────┐
+                         │          STREAMLIT             │
+                         │                               │
+                         │  • Answer                      │
+                         │  • Sources                     │
+                         │  • Latency                     │
+                         │  • Retrieved chunks             │
+                         │  • Diagnostics                  │
+                         └───────────────────────────────┘
+
+
+              ┌──────────────────────────────────────────────┐
+              │              AMAZON CLOUDWATCH                │
+              │                                              │
+              │  Custom RAG Dashboard                        │
+              │  • Lambda metrics                            │
+              │  • API activity                              │
+              │  • Retrieval metrics                         │
+              │  • Latency                                   │
+              │  • Application diagnostics                   │
+              │                                              │
+              │  Bedrock Model Monitoring                     │
+              │  • Token usage                               │
+              │  • TTFT                                     │
+              │  • Model invocation latency                   │
+              │  • Invocation counts                          │
+              │  • Errors                                    │
+              └──────────────────────────────────────────────┘
 
 Amazon CloudWatch provides operational visibility into the AWS backend.
 

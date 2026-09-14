@@ -532,34 +532,117 @@ observability information.
 
 ---
 
-# Observability
+# LLMOps, Observability & Monitoring
 
-The application records operational information to help understand the
-RAG pipeline.
+The project includes an LLMOps-oriented observability layer built primarily
+with Amazon CloudWatch.
 
-The Streamlit interface can display:
+Observability is implemented at both the application level and the
+foundation-model level.
 
-* Response time
-* Backend latency
-* Number of retrieved chunks
-* Number of source documents
-* Trace event count
-* Trace failures
-* Trace warnings
-* Agentic retrieval trace steps
-* Request ID
+## Application-Level Observability
 
-Example:
+The custom CloudWatch dashboard provides visibility into the RAG application,
+including:
+
+- Lambda invocations
+- Lambda duration
+- Lambda errors
+- API Gateway activity
+- Retrieved chunk counts
+- Retrieval-related metrics
+- Agentic Retrieval latency
+- Application request information
+- Request-level diagnostic information
+
+The Streamlit interface also exposes selected operational information for
+each request:
+
+- Response time
+- Backend latency
+- Retrieved chunks
+- Documents used
+- Trace events
+- Trace warnings
+- Trace failures
+- Request ID
+
+## Model-Level Observability
+
+Amazon Bedrock model invocation monitoring provides additional visibility
+into model usage and performance.
+
+The monitoring environment includes metrics related to:
+
+- Input token usage
+- Output token usage
+- Total token usage
+- Estimated token usage
+- Time to First Token (TTFT)
+- End-to-end invocation latency
+- Invocation counts
+- Request/input distribution
+- Invocation errors
+- Prompt-cache usage where applicable
+
+This provides visibility from the user request through the RAG pipeline to
+the underlying foundation-model invocation.
+
+## LLMOps Flow
 
 ```text
-Response time       7.85 sec
-Backend latency     6.77 sec
-Retrieved chunks    5
-Documents used      2
-```
+User Request
+     │
+     ▼
+API Gateway
+     │
+     ▼
+Lambda
+     │
+     ├── Request metrics
+     ├── Latency
+     ├── Retrieval metrics
+     └── Error information
+     │
+     ▼
+Bedrock Agentic Retrieval
+     │
+     ├── Retrieved chunks
+     ├── Retrieval trace
+     └── Retrieval latency
+     │
+     ▼
+Knowledge Base
+     │
+     ▼
+Amazon Nova Lite
+     │
+     ├── Token usage
+     ├── TTFT
+     ├── Invocation latency
+     └── Invocation errors
+     │
+     ▼
+Guardrails
+     │
+     ▼
+Automated Reasoning
+     │
+     ├── Policy status
+     ├── Findings
+     └── Validation signals
+     │
+     ▼
+Streamlit
+     │
+     ├── Answer
+     ├── Sources
+     ├── Metrics
+     └── Diagnostics
+     │
+     ▼
+CloudWatch
 
-These metrics are intended for application diagnostics and demonstration
-rather than as formal performance benchmarks.
 
 ---
 
