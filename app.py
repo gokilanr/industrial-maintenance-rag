@@ -512,60 +512,6 @@ st.text_area(
 
 
 # ============================================================
-# EXAMPLE QUESTIONS
-# ============================================================
-
-st.markdown(
-    '<div class="examples-title">Example questions</div>',
-    unsafe_allow_html=True,
-)
-
-col1, col2, col3 = st.columns(3)
-
-
-with col1:
-
-    if st.button(
-        "Alarm 950",
-        use_container_width=True,
-    ):
-
-        st.session_state.question_input = (
-            "What does FANUC Alarm 950 indicate?"
-        )
-
-        st.rerun()
-
-
-with col2:
-
-    if st.button(
-        "Machine safeguarding",
-        use_container_width=True,
-    ):
-
-        st.session_state.question_input = (
-            "What are the main methods used to safeguard machinery?"
-        )
-
-        st.rerun()
-
-
-with col3:
-
-    if st.button(
-        "PMC diagnostic PC050",
-        use_container_width=True,
-    ):
-
-        st.session_state.question_input = (
-            "What information does PMC diagnostic code PC050 provide?"
-        )
-
-        st.rerun()
-
-
-# ============================================================
 # ASK BUTTON
 # ============================================================
 
