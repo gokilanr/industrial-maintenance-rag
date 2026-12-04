@@ -535,6 +535,10 @@ if ask_clicked:
 
         st.warning("Please enter a question.")
 
+    elif len(question.strip()) > 4000:
+
+        st.warning("Question must not exceed 4,000 characters.")
+
     else:
 
         request_start = time.perf_counter()
@@ -565,15 +569,21 @@ if ask_clicked:
 
                 if response.status_code != 200:
 
+                    st.error(f"API returned HTTP { response.status_code}")
+
+                    st.write("Response from backend:")
+
                     try:
 
                         error_data = response.json()
+                        st.json(error_data)
 
                     except ValueError:
 
                         error_data = {
                             "error": response.text
                         }
+                        st.code(response.text)
 
                     st.error(
                         error_data.get(
